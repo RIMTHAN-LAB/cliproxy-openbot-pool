@@ -63,6 +63,18 @@ Both routes need the host's management secret.
 A strategy set through the API holds until the `strategy` value in the config file changes.
 State lives in memory and is rebuilt from the next responses after a restart.
 
+## Deploy
+
+`Dockerfile` builds CLIProxyAPI (`CLIPROXY_VERSION`, default `v8.1.9`) and the plugin with one Go
+toolchain; `docker-compose.yaml` runs it with a `/data` volume for the config and signed-in accounts.
+
+| Variable | Use |
+|---|---|
+| `MANAGEMENT_PASSWORD` | management key for the panel and the management API |
+| `CLIPROXY_API_KEY` | client key that agents send; written into `/data/config.yaml` on the first start |
+
+Sign in accounts in the panel at `/management.html`.
+
 ## License
 
 MIT. The C ABI glue in `main.go` is adapted from the scheduler example in the CLIProxyAPI

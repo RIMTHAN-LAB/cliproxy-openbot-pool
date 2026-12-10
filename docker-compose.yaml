@@ -1,0 +1,19 @@
+services:
+  cliproxy:
+    build: .
+    environment:
+      MANAGEMENT_PASSWORD: ${MANAGEMENT_PASSWORD:?}
+      CLIPROXY_API_KEY: ${CLIPROXY_API_KEY:?}
+    volumes:
+      - cliproxy-data:/data
+    expose:
+      - "8317"
+    healthcheck:
+      test: ["CMD", "curl", "-s", "-o", "/dev/null", "http://127.0.0.1:8317/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  cliproxy-data:

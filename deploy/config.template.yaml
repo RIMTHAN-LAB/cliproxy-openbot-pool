@@ -1,0 +1,19 @@
+config-version: 8
+server:
+  port: 8317
+management:
+  # The key comes from the MANAGEMENT_PASSWORD environment variable.
+  allow-remote: true
+  secret-key: ""
+access:
+  api-keys:
+    - "__CLIPROXY_API_KEY__"
+oauth:
+  auth-dir: "/data/auths"
+plugins:
+  enabled: true
+  dir: "/CLIProxyAPI/plugins"
+  configs:
+    openbot-pool:
+      enabled: true
+      strategy: fillFirst
