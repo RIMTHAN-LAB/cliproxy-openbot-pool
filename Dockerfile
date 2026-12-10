@@ -1,6 +1,6 @@
 # CLIProxyAPI with the openbot-pool plugin, both built by the same Go toolchain.
 FROM golang:1.26-bookworm AS build
-ARG CLIPROXY_VERSION=v8.1.9
+ARG CLIPROXY_VERSION=v8.1.20
 RUN git clone --depth 1 --branch ${CLIPROXY_VERSION} https://github.com/router-for-me/CLIProxyAPI /cpa
 WORKDIR /cpa
 RUN CGO_ENABLED=1 go build -buildvcs=false -ldflags="-s -w -X 'main.Version=${CLIPROXY_VERSION}'" -o /out/CLIProxyAPI ./cmd/server/

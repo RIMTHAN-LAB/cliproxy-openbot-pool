@@ -65,7 +65,7 @@ State lives in memory and is rebuilt from the next responses after a restart.
 
 ## Deploy
 
-`Dockerfile` builds CLIProxyAPI (`CLIPROXY_VERSION`, default `v8.1.9`) and the plugin with one Go
+`Dockerfile` builds CLIProxyAPI (`CLIPROXY_VERSION`, default `v8.1.20`) and the plugin with one Go
 toolchain; `docker-compose.yaml` runs it with a `/data` volume for the config and signed-in accounts.
 
 | Variable | Use |
