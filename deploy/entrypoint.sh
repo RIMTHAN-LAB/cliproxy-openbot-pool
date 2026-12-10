@@ -1,11 +1,13 @@
 #!/bin/sh
 # Writes /data/config.yaml on the first start; later edits made in the panel are kept.
-set -eu
-: "${MANAGEMENT_PASSWORD:?MANAGEMENT_PASSWORD is required}"
+set -u
+echo "entrypoint: mgmt=${MANAGEMENT_PASSWORD:+set} client=${CLIPROXY_API_KEY:+set}"
 mkdir -p /data/auths
 if [ ! -f /data/config.yaml ]; then
-  : "${CLIPROXY_API_KEY:?CLIPROXY_API_KEY is required}"
   umask 077
-  sed "s|__CLIPROXY_API_KEY__|${CLIPROXY_API_KEY}|" /CLIProxyAPI/config.template.yaml > /data/config.yaml
+  sed "s|__CLIPROXY_API_KEY__|${CLIPROXY_API_KEY:-}|" /CLIProxyAPI/config.template.yaml > /data/config.yaml
 fi
-exec /CLIProxyAPI/CLIProxyAPI -config /data/config.yaml
+ls -la /CLIProxyAPI /CLIProxyAPI/plugins
+/CLIProxyAPI/CLIProxyAPI -config /data/config.yaml
+echo "entrypoint: server exited with $?"
+sleep 600
