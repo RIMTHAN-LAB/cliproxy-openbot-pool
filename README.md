@@ -71,7 +71,9 @@ toolchain; `docker-compose.yaml` runs it with a `/data` volume for the config an
 | Variable | Use |
 |---|---|
 | `MANAGEMENT_PASSWORD` | management key for the panel and the management API |
-| `CLIPROXY_API_KEY` | client key that agents send; written into `/data/config.yaml` on the first start |
+| `CLIPROXY_API_KEY` | client key that agents send |
+
+`/data/config.yaml` is written from `deploy/config.template.yaml` and these variables on every start, so change settings there, not in the panel.
 
 Sign in accounts in the panel at `/management.html`.
 
