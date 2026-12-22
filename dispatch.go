@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	version      = "0.1.0"
+	version      = "0.1.1"
 	statePath    = "/v0/management/openbot-pool"
 	strategyPath = "/v0/management/openbot-pool/strategy"
 )
@@ -168,8 +168,15 @@ func (d *dispatcher) usage(request []byte) ([]byte, error) {
 	if err := json.Unmarshal(request, &record); err != nil {
 		return nil, err
 	}
-	d.pool.Observe(record.AuthID, record.Provider, record.ResponseHeaders, record.Failed, record.Failure.StatusCode)
+	failed := record.Failed && !busyModel(record.Failure)
+	d.pool.Observe(record.AuthID, record.Provider, record.ResponseHeaders, failed, record.Failure.StatusCode)
 	return okEnvelope(struct{}{})
+}
+
+// busyModel reports a 429 that means one Codex model is at capacity. The
+// account has room left, so it must not be benched.
+func busyModel(failure pluginapi.UsageFailure) bool {
+	return strings.Contains(failure.Body, "turn_rate_limit_exceeded")
 }
 
 func (d *dispatcher) management(request []byte) ([]byte, error) {

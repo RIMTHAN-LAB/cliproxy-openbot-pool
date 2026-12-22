@@ -24,7 +24,7 @@ It reads the window headers the upstream already returns (no extra calls):
   10 minutes and are forgotten after 24 hours.
 
 When no account is open, the least-used one is picked. A `429` benches the account until `Retry-After` (seconds or an HTTP date), or for 5 minutes
-without it.
+without it. A `429` with `turn_rate_limit_exceeded` means one Codex model is at capacity, so it does not bench the account.
 
 ## Build
 

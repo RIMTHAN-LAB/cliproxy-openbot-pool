@@ -139,6 +139,24 @@ func TestUsageRecordUpdatesPoolState(t *testing.T) {
 	}
 }
 
+func TestOnlyAUsageLimitBenchesTheAccount(t *testing.T) {
+	bodies := map[string]bool{
+		`{"error":{"type":"rate_limit_error","code":"turn_rate_limit_exceeded","message":"Codex is at capacity, please try again later"}}`: false,
+		`{"error":{"type":"usage_limit_reached","message":"The usage limit has been reached"}}`:                                            true,
+		``: true,
+	}
+	for body, benched := range bodies {
+		d := newDispatcher(pool.New(nil))
+		call(t, d, "usage.handle", pluginapi.UsageRecord{
+			AuthID: "a", Provider: "codex", Failed: true,
+			Failure: pluginapi.UsageFailure{StatusCode: http.StatusTooManyRequests, Body: body},
+		})
+		if usable := d.pool.State().Accounts[0].Usable; usable == benched {
+			t.Errorf("after %q the account is usable: %v", body, usable)
+		}
+	}
+}
+
 func TestManagementRegistersStateAndStrategyRoutes(t *testing.T) {
 	d := newDispatcher(pool.New(nil))
 	out := call(t, d, "management.register", pluginapi.ManagementRegistrationRequest{BasePath: "/v0/management"})

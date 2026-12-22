@@ -16,4 +16,4 @@ plugins:
   configs:
     openbot-pool:
       enabled: true
-      strategy: fillFirst
+      strategy: spread
