@@ -45,8 +45,9 @@ func (w Window) used(now time.Time) float64 {
 	return w.UsedPercent
 }
 
-// buffer is the room kept free: 15% of a window of a day or less, 5% of a
-// longer window, and 10% when the length is unknown.
+// buffer is the room kept free: 15% of a window of a day or less, 1% of a
+// longer window, and 10% when the length is unknown. The owner can reset a weekly
+// limit by hand only above 98%, so an account stays open until 99%.
 func (w Window) buffer() float64 {
 	switch {
 	case w.Minutes <= 0:
@@ -54,7 +55,7 @@ func (w Window) buffer() float64 {
 	case w.Minutes <= 1440:
 		return 15
 	default:
-		return 5
+		return 1
 	}
 }
 

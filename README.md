@@ -14,7 +14,7 @@ It reads the window headers the upstream already returns (no extra calls):
 ## Strategies
 
 - **fillFirst** (default): use the open account whose longest window resets first, and move
-  to the next one only near the limit. The buffer is 15% for windows of a day or shorter, 5%
+  to the next one only near the limit. The buffer is 15% for windows of a day or shorter, 1%
   for longer ones, 10% when the length is unknown. An account within 10 minutes of the best
   reset stays in use, so near-ties do not flip back and forth.
 - **spread**: each session gets the account with the largest share, where share = room left /

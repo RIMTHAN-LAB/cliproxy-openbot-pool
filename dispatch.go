@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	version      = "0.1.1"
+	version      = "0.1.2"
 	statePath    = "/v0/management/openbot-pool"
 	strategyPath = "/v0/management/openbot-pool/strategy"
 )
